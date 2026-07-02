@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Re-Me — Style & Confidence Coaching, Zürich</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0c0d;
+    --ink-2:#151517;
+    --chalk:#edeae2;
+    --chalk-dim:#a9a6a0;
+    --thread:#c4102f;
+    --steel:#6b6b70;
+    --line: rgba(237,234,226,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--chalk);
+    font-family:'Archivo', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  ::selection{ background:var(--thread); color:var(--chalk);}
+  a{color:inherit; text-decoration:none;}
+
+  .pattern-bg{
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line) 39px, var(--line) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line) 39px, var(--line) 40px);
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .notch{
+    position:absolute; width:14px; height:14px;
+    border-left:2px solid var(--thread);
+    border-bottom:2px solid var(--thread);
+    opacity:0.9;
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    background:linear-gradient(180deg, rgba(12,12,13,0.92), rgba(12,12,13,0));
+    backdrop-filter:blur(2px);
+  }
+  .logo{ font-family:'Anton', sans-serif; font-size:22px; letter-spacing:0.04em; }
+  .logo span{color:var(--thread);}
+  nav ul{list-style:none; display:flex; gap:34px;}
+  nav a{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--chalk-dim); transition:color 0.2s;
+  }
+  nav a:hover{color:var(--chalk);}
+  .nav-cta{ border:1px solid var(--chalk); padding:9px 18px; font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; }
+  .nav-cta:hover{background:var(--chalk); color:var(--ink);}
+
+  .hero{ position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 6vw 80px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--thread); display:flex; align-items:center; gap:12px; margin-bottom:28px;
+  }
+  .eyebrow::before{content:''; width:34px; height:1px; background:var(--thread);}
+  h1{
+    font-family:'Anton', sans-serif; font-weight:400; font-size:clamp(52px, 9vw, 122px);
+    line-height:0.92; letter-spacing:-0.01em; text-transform:uppercase; max-width:1100px;
+  }
+  h1 .out{color:var(--thread);}
+  .hero-sub{ max-width:560px; margin-top:32px; font-size:19px; line-height:1.6; color:var(--chalk-dim); }
+  .hero-actions{ margin-top:48px; display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--thread); color:var(--chalk); padding:17px 34px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; text-transform:uppercase; letter-spacing:0.08em; font-weight:500;
+    border:1px solid var(--thread); transition:all 0.2s;
+  }
+  .btn-primary:hover{background:transparent; color:var(--chalk);}
+  .btn-ghost{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--chalk-dim); border-bottom:1px solid var(--steel); padding-bottom:3px;
+  }
+  .btn-ghost:hover{color:var(--chalk); border-color:var(--chalk);}
+  .measure-tag{ position:absolute; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--steel); letter-spacing:0.04em; }
+
+  .strip{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; white-space:nowrap; padding:16px 0; }
+  .strip-track{
+    display:inline-block; animation:scroll 26s linear infinite;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--chalk-dim);
+  }
+  .strip-track span{margin:0 26px;}
+  .strip-track span.dot{color:var(--thread);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  section{ position:relative; padding:120px 6vw; }
+  .section-label{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--thread); margin-bottom:18px; }
+  h2{ font-family:'Anton', sans-serif; font-weight:400; font-size:clamp(34px, 5vw, 58px); text-transform:uppercase; line-height:1.02; letter-spacing:-0.01em; max-width:800px; }
+  .section-intro{ max-width:620px; color:var(--chalk-dim); font-size:17px; line-height:1.65; margin-top:22px; }
+
+  /* Founder section */
+  .founder{ background:var(--ink-2); }
+  .founder-grid{ margin-top:56px; display:grid; grid-template-columns:180px 1fr; gap:56px; align-items:start; }
+  .founder-mark{
+    width:180px; height:180px; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton', sans-serif; font-size:56px; color:var(--thread);
+    position:relative; flex-shrink:0;
+  }
+  .founder-mark::before{ content:''; position:absolute; inset:14px; border:1px solid var(--line); }
+  .founder-text p{ color:var(--chalk-dim); font-size:16.5px; line-height:1.75; margin-bottom:18px; max-width:640px; }
+  .founder-text strong{ color:var(--chalk); }
+  .founder-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+  .founder-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;
+    border:1px solid var(--line); padding:8px 14px; color:var(--chalk-dim);
+  }
+
+  .forwho-grid{ margin-top:56px; display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); }
+  .forwho-item{ padding:36px 28px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .forwho-item:nth-child(3n){border-right:none;}
+  .forwho-num{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--thread); margin-bottom:16px; }
+  .forwho-item p{color:var(--chalk-dim); font-size:15.5px; line-height:1.55;}
+  .forwho-item strong{color:var(--chalk); font-weight:600; display:block; margin-bottom:8px; font-size:17px;}
+
+  .method-list{ margin-top:64px; }
+  .method-row{ display:grid; grid-template-columns:120px 1fr 1fr; gap:40px; align-items:start; padding:40px 0; border-top:1px solid var(--line); }
+  .method-row:last-child{border-bottom:1px solid var(--line);}
+  .method-index{ font-family:'Anton', sans-serif; font-size:56px; color:transparent; -webkit-text-stroke:1px var(--steel); }
+  .method-title{ font-family:'Anton', sans-serif; font-size:clamp(24px,3vw,34px); text-transform:uppercase; line-height:1.05; }
+  .method-title em{font-style:normal; color:var(--thread);}
+  .method-desc{color:var(--chalk-dim); font-size:15.5px; line-height:1.65; padding-top:6px;}
+  .method-tag{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--steel); text-transform:uppercase; letter-spacing:0.06em; margin-top:14px; display:block; }
+
+  /* Pricing: now 5 packs, grid of cards */
+  .pricing-grid{ margin-top:56px; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); }
+  .plan{ background:var(--ink); padding:38px 30px; display:flex; flex-direction:column; }
+  .plan.feat{ background:var(--ink-2); border-top:2px solid var(--thread); }
+  .plan-name{ font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--thread); margin-bottom:18px; }
+  .plan-price{ font-family:'Anton', sans-serif; font-size:38px; margin-bottom:6px; }
+  .plan-price span{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--chalk-dim); font-weight:400;}
+  .plan-desc{color:var(--chalk-dim); font-size:14px; margin-bottom:24px; line-height:1.5;}
+  .plan-feats{list-style:none; flex:1;}
+  .plan-feats li{ font-size:14px; padding:10px 0; border-top:1px solid var(--line); color:var(--chalk-dim); display:flex; gap:10px; }
+  .plan-feats li::before{content:'+'; color:var(--thread); flex-shrink:0;}
+  .plan-btn{
+    margin-top:26px; text-align:center; padding:14px;
+    border:1px solid var(--chalk-dim); font-family:'IBM Plex Mono', monospace; font-size:12px;
+    text-transform:uppercase; letter-spacing:0.06em; transition:all 0.2s;
+  }
+  .plan.feat .plan-btn{background:var(--thread); border-color:var(--thread);}
+  .plan-btn:hover{background:var(--chalk); color:var(--ink); border-color:var(--chalk);}
+
+  .addon-row{
+    margin-top:1px; background:var(--ink); border:1px solid var(--line); border-top:none;
+    display:flex; justify-content:space-between; align-items:center; padding:30px 34px; flex-wrap:wrap; gap:16px;
+  }
+  .addon-row .plan-name{margin-bottom:6px;}
+  .addon-price{ font-family:'Anton', sans-serif; font-size:26px; }
+  .addon-price span{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--chalk-dim); }
+
+  .transform{ background:var(--ink-2); }
+  .transform-grid{ margin-top:56px; display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  .swatch{
+    border:1px solid var(--line); aspect-ratio:3/4; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:space-between; padding:20px;
+  }
+  .swatch::before{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, var(--ink) 45%, var(--ink-2) 45%, var(--ink-2) 55%, var(--ink) 55%);
+    opacity:0.5;
+  }
+  .swatch-label{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--chalk-dim); position:relative; z-index:1; }
+  .swatch-tag{ font-family:'Anton', sans-serif; font-size:20px; text-transform:uppercase; position:relative; z-index:1; }
+  .swatch-tag.before{color:var(--steel);}
+  .swatch-tag.after{color:var(--thread);}
+  .swatch-line{
+    font-size:14.5px; line-height:1.55; color:var(--chalk-dim);
+    position:relative; z-index:1; margin-bottom:14px;
+  }
+  .swatch-line.after{ color:var(--chalk); font-weight:600; margin-bottom:0; }
+
+  .proof-strip{ display:flex; gap:1px; background:var(--line); margin-top:56px; }
+  .proof-card{ background:var(--ink); flex:1; padding:32px 26px; }
+  .proof-quote{ font-size:16px; line-height:1.6; color:var(--chalk); margin-bottom:20px;}
+  .proof-name{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--steel); text-transform:uppercase; letter-spacing:0.05em;}
+
+  .cta-section{ text-align:center; padding:140px 6vw; position:relative; }
+  .cta-section h2{ max-width:900px; margin:0 auto; }
+  .cta-section .section-intro{ margin-left:auto; margin-right:auto; }
+  .cta-section .hero-actions{ justify-content:center; margin-top:44px; }
+
+  footer{ border-top:1px solid var(--line); padding:50px 6vw; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .foot-mono{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--steel);}
+
+  @media (max-width: 860px){
+    nav ul, .nav-cta{display:none;}
+    .founder-grid{grid-template-columns:1fr; gap:28px;}
+    .founder-mark{width:100px; height:100px; font-size:34px;}
+    .forwho-grid{grid-template-columns:1fr;}
+    .forwho-item{border-right:none;}
+    .method-row{grid-template-columns:1fr; gap:14px;}
+    .transform-grid{grid-template-columns:1fr;}
+    .pricing-grid{grid-template-columns:1fr;}
+    .proof-strip{flex-direction:column;}
+    .addon-row{flex-direction:column; align-items:flex-start;}
+    footer{flex-direction:column; align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} .strip-track{animation:none;} }
+  :focus-visible{ outline:2px solid var(--thread); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RE<span>ME</span></div>
+  <nav>
+    <ul>
+      <li><a href="#founder">About</a></li>
+      <li><a href="#forwho">Who It's For</a></li>
+      <li><a href="#method">The Method</a></li>
+      <li><a href="#pricing">Packs</a></li>
+    </ul>
+  </nav>
+  <a href="#contact" class="nav-cta">Book Free Meeting</a>
+</header>
+
+<section class="hero">
+  <div class="pattern-bg"></div>
+  <span class="notch" style="top:100px; left:6vw;"></span>
+  <span class="notch" style="bottom:80px; right:6vw; transform:rotate(180deg);"></span>
+  <span class="measure-tag mono" style="top:110px; right:8vw;">ZÜRICH · EST. 2026</span>
+
+  <div class="eyebrow">Style &amp; Confidence Coaching for Men</div>
+  <h1>Become the<br>man you keep <span class="out">meaning</span> to be.</h1>
+  <p class="hero-sub">You built the career. The wardrobe, the presence, and the dating life didn't keep up. Re-Me is affordable, practical coaching that changes how you look, dress, and show up. Built for Zürich men, priced so you'll actually start. First 30 minutes, in person, on me.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book Your Free Meeting</a>
+    <a href="#method" class="btn-ghost">See how it works ↓</a>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>WARDROBE <span class="dot">·</span></span>
+    <span>GROOMING <span class="dot">·</span></span>
+    <span>PRESENCE <span class="dot">·</span></span>
+    <span>DATING CONFIDENCE <span class="dot">·</span></span>
+    <span>PHOTOS <span class="dot">·</span></span>
+    <span>WARDROBE <span class="dot">·</span></span>
+    <span>GROOMING <span class="dot">·</span></span>
+    <span>PRESENCE <span class="dot">·</span></span>
+    <span>DATING CONFIDENCE <span class="dot">·</span></span>
+    <span>PHOTOS <span class="dot">·</span></span>
+  </div>
+</div>
+
+<section class="founder" id="founder">
+  <div class="section-label mono">About</div>
+  <h2>Trained to read people. Now I'll read you.</h2>
+
+  <div class="founder-grid">
+    <div class="founder-mark">JII</div>
+    <div class="founder-text">
+      <p>I'm Jii. For over 12 years I've worked in headhunting and sales across Switzerland, France, Belgium, and Canada, reading people quickly, spotting what holds them back, and matching them with the right fit. I know within minutes what makes someone come across as confident, credible, and worth a second look. That's the exact skill Re-Me is built on.</p>
+      <p>I'm not a therapist and I won't pretend to be one. What I offer is direct, practical, and built from real professional experience assessing people for a living: <strong>a clear read on what's working, what isn't, and what to change first.</strong></p>
+      <div class="founder-tags">
+        <span class="founder-tag">12+ Years Headhunting</span>
+        <span class="founder-tag">Based in Zürich</span>
+        <span class="founder-tag">French · English</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="forwho" id="forwho">
+  <div class="section-label mono">Who this is for</div>
+  <h2>Successful on paper. Stuck in practice.</h2>
+  <p class="section-intro">Re-Me is built for a specific type of man, not a general audience.</p>
+
+  <div class="forwho-grid">
+    <div class="forwho-item">
+      <div class="forwho-num mono">A</div>
+      <strong>The busy professional</strong>
+      <p>Finance, tech, or consulting. Good job, no time, wardrobe stuck years behind. Knows something's off but doesn't know what to fix first.</p>
+    </div>
+    <div class="forwho-item">
+      <div class="forwho-num mono">B</div>
+      <strong>The expat who never settled in</strong>
+      <p>Moved to Zürich for the job. Never rebuilt a social or dating life here. Doesn't know the codes, the venues, or how Swiss dating actually works.</p>
+    </div>
+    <div class="forwho-item">
+      <div class="forwho-num mono">C</div>
+      <strong>The fresh start</strong>
+      <p>Out of the dating scene for a while. Everything from the profile to the wardrobe to the confidence needs a rebuild, not a patch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="section-label mono">The Method</div>
+  <h2>Three phases. No guesswork.</h2>
+  <p class="section-intro">Every phase produces something concrete you walk away with, not just talk.</p>
+
+  <div class="method-list">
+    <div class="method-row">
+      <div class="method-index mono">01</div>
+      <div class="method-title"><em>Read</em><br>See it clearly</div>
+      <div>
+        <p class="method-desc">Wardrobe, grooming, photos, and dating profile assessed against what's actually working for you and against you. A direct read on the gap between how you see yourself and how you land.</p>
+        <span class="method-tag">You get: a written priority list</span>
+      </div>
+    </div>
+    <div class="method-row">
+      <div class="method-index mono">02</div>
+      <div class="method-title"><em>Rebuild</em><br>Change what matters</div>
+      <div>
+        <p class="method-desc">A capsule wardrobe built around your body and budget, grooming referral, new photos, and the confidence work: how to carry the new version of yourself so it reads as natural, not staged.</p>
+        <span class="method-tag">You get: wardrobe plan, shopping guidance, new photos</span>
+      </div>
+    </div>
+    <div class="method-row">
+      <div class="method-index mono">03</div>
+      <div class="method-title"><em>Practice</em><br>Put it to work</div>
+      <div>
+        <p class="method-desc">Real practice: messaging review, date debriefs, and direct feedback as you actually use what you've built. This is where most programs stop, and where Re-Me keeps going.</p>
+        <span class="method-tag">You get: ongoing coaching and feedback</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="transform">
+  <div class="section-label mono">What changes</div>
+  <h2>Same man. Sharper read.</h2>
+  <p class="section-intro">Not a costume. A clearer version of what was already there.</p>
+  <div class="transform-grid">
+    <div class="swatch">
+      <span class="swatch-label">01 / Wardrobe</span>
+      <div>
+        <p class="swatch-line">Before: whatever's clean gets worn, nothing chosen on purpose.</p>
+        <p class="swatch-line after">After: a small set of pieces that fit properly and actually work together.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <span class="swatch-label">02 / Presence</span>
+      <div>
+        <p class="swatch-line">Before: holding back in a room, unsure how you're coming across.</p>
+        <p class="swatch-line after">After: standing solid, talking to people without overthinking it.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <span class="swatch-label">03 / Dating life</span>
+      <div>
+        <p class="swatch-line">Before: not meeting anyone new, app or otherwise.</p>
+        <p class="swatch-line after">After: actually going on dates and knowing what to do with them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="section-label mono">Packs</div>
+  <h2>Start small. Scale up when ready.</h2>
+  <p class="section-intro">Priced so trying it isn't the hard part. Every pack builds on the one before it. Everything happens in person in Zürich, no video calls.</p>
+
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-name">First Look</div>
+      <div class="plan-price">Free</div>
+      <p class="plan-desc">A 30 minute meeting, in person. Honest read on wardrobe, photos, and presence.</p>
+      <ul class="plan-feats">
+        <li>30 minutes, in person, in Zürich</li>
+        <li>Photo and profile quick review</li>
+        <li>Top 3 priorities to fix first</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Start here</a>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Style Reset</div>
+      <div class="plan-price">CHF 320</div>
+      <p class="plan-desc">A full wardrobe and grooming audit with a plan you can execute yourself.</p>
+      <ul class="plan-feats">
+        <li>Everything in First Look</li>
+        <li>Full closet and flat audit, in person</li>
+        <li>Capsule wardrobe shopping list</li>
+        <li>Grooming referral</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Choose this</a>
+    </div>
+    <div class="plan feat">
+      <div class="plan-name">Re-Me Core</div>
+      <div class="plan-price">CHF 690</div>
+      <p class="plan-desc">The full method. Read, rebuild, and four weeks of practice.</p>
+      <ul class="plan-feats">
+        <li>Everything in Style Reset</li>
+        <li>Guided shopping session</li>
+        <li>New profile photos arranged</li>
+        <li>4 weeks confidence and dating coaching</li>
+        <li>Unlimited messaging review</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Most chosen</a>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Deep Practice</div>
+      <div class="plan-price">CHF 1,150</div>
+      <p class="plan-desc">For men who want a coach with them through real dates, not just the setup.</p>
+      <ul class="plan-feats">
+        <li>Everything in Re-Me Core</li>
+        <li>8 weeks live coaching</li>
+        <li>Date debriefs after every date</li>
+        <li>Direct message access between sessions</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Go deeper</a>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Monthly Mentor</div>
+      <div class="plan-price">CHF 180<span> / month</span></div>
+      <p class="plan-desc">Ongoing check ins once the rebuild is done, so it sticks.</p>
+      <ul class="plan-feats">
+        <li>One in person meeting per month</li>
+        <li>Unlimited messaging review</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Stay on track</a>
+    </div>
+  </div>
+
+  <div class="addon-row">
+    <div>
+      <div class="plan-name">Group Rate</div>
+      <p class="plan-desc" style="margin-bottom:0;">Bring a friend and split Re-Me Core between two people.</p>
+    </div>
+    <div class="addon-price">CHF 450<span> per person</span></div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="section-label mono">Results</div>
+  <h2>What clients say once it's done.</h2>
+  <div class="proof-strip">
+    <div class="proof-card">
+      <p class="proof-quote">"I didn't need more advice. I needed someone to just tell me what to change and make me do it."</p>
+      <div class="proof-name">Client, 38, Finance</div>
+    </div>
+    <div class="proof-card">
+      <p class="proof-quote">"Moved to Zürich two years ago and never rebuilt a social life. Six weeks in, that changed completely."</p>
+      <div class="proof-name">Client, 34, Tech</div>
+    </div>
+    <div class="proof-card">
+      <p class="proof-quote">"Blunt, direct, and it worked. No fluff, just what needed to change."</p>
+      <div class="proof-name">Client, 45, Consulting</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="pattern-bg"></div>
+  <div class="section-label mono" style="justify-content:center; display:flex;">Start</div>
+  <h2>The first meeting is free. The excuse isn't.</h2>
+  <p class="section-intro">30 minutes, in person, in Zürich. No pitch, no pressure, just a direct read on what's holding you back and what to do about it.</p>
+  <div class="hero-actions">
+    <a href="mailto:hello@reme.ch" class="btn-primary">Book Your Free Meeting</a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="font-size:16px;">RE<span>ME</span></div>
+  <a href="mailto:hello@reme.ch" class="foot-mono">hello@reme.ch</a>
+  <div class="foot-mono">ZÜRICH, SWITZERLAND · 2026 Re-Me</div>
+</footer>
+
+</body>
+</html>
